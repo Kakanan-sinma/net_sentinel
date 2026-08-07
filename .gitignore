@@ -1,0 +1,9 @@
+# Executeables
+net_sentinel
+
+#Object files
+*.o
+
+#Logs & temp files
+*.log
+.vscode/
