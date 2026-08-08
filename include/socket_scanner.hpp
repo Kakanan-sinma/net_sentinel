@@ -23,4 +23,8 @@ private:
 	int timeout_sec_;
 };
 
+namespace NetSentinel{
+	bool isValidIPv4(const std::string& ip);
+}
+
 #endif

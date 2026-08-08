@@ -3,6 +3,11 @@
 
 #include "socket_scanner.hpp"
 #include <vector>
+#include <string>
+
+namespace NetSentinel{
+	bool saveToJSON(const std::string& filename, const std::string& target, const std::vector<ScanResult>& results, double elapsed_time);
+}
 
 class ReportFormatter{
 public:

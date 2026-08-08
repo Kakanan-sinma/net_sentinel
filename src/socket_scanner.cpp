@@ -11,6 +11,13 @@
 #include <mutex>
 #include <atomic>
 
+namespace NetSentinel{
+	bool isValidIPv4(const std::string& ip){
+		struct sockaddr_in sa;
+		return inet_pton(AF_INET, ip.c_str(), &(sa.sin_addr)) == 1;
+	}
+}
+
 SocketScanner::SocketScanner(std::string target_ip, int timeout_sec)
 	:target_ip_(target_ip), timeout_sec_(timeout_sec){}
 
@@ -90,3 +97,5 @@ std::vector<ScanResult> SocketScanner::scan_range(int start_port, int end_port, 
 
 	return results;
 }
+
+

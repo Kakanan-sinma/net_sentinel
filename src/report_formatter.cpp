@@ -1,10 +1,41 @@
 #include "report_formatter.hpp"
 #include <iostream>
 #include <iomanip>
+#include <fstream>
 
 #define GREEN "\033[32m"
 #define CYAN  "\033[36m"
 #define RESET "\033[0m"
+
+namespace NetSentinel{
+	bool saveToJSON(const std::string& filename, const std::string& target, const std::vector<ScanResult>& results, double elapsed_time){
+		std::ofstream file(filename);
+		if(!file.is_open()){
+			std::cerr << "X Error: Cannot create JSON file: " << filename << "\n";
+			return false;
+		}
+		file << "{\n";
+		file << "  \"target\": \"" << target << "\",\n";
+		file << "  \"total_open_ports\": " << results.size() << ",\n";
+		file << "  \"scan_time_seconds\": " << elapsed_time << ",\n";
+		file << "  \"results\": [\n";
+
+		for(size_t i = 0; i < results.size(); ++i){
+			file << "	{\n";
+			file << "	  \"port\": " << results[i].port << ",\n";
+			file << "	  \"status\": \"OPEN\",\n";
+			file << "	  \"banner\": \"" << results[i].banner << "\"\n";
+			file << "	}" << (i + 1 < results.size() ? "," : "") << "\n";
+		}
+
+		file << "  ]\n";
+		file << "}\n";
+
+		file.close();
+		std::cout << "   [NET_SENTINEL] Scan results saved to: " << filename << "\n";
+		return true;
+	}
+}
 
 void ReportFormatter::print_header(const std::string& target_ip, int start_port, int end_port, int threads){
 	std::cout << CYAN << "=================================================\n";
