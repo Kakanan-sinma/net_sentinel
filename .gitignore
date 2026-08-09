@@ -7,3 +7,6 @@ net_sentinel
 #Logs & temp files
 *.log
 .vscode/
+
+#Output
+*.json

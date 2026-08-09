@@ -39,17 +39,15 @@ int main(int argc, char* argv[]){
 		std::string arg = argv[i];
 		if(arg == "--banner"){
 			grab_banner = true;
-		}else if(arg == "-o" && i + 1 < argc){
-			output_json_file = argv[++i];
+		}else if(arg == "-o"){
+			if(i + 1 < argc){
+				output_json_file = argv[i + 1];
+				i++;
+			}
 		}
 	}
 
-	std::cout << "=====================================================\n";
-	std::cout << " [NET_SENTINEL] Starting Scan Session\n";
-	std::cout << " Target IP : " << target_ip << "\n";
-	std::cout << " Port Range: " << start_port << " - " << end_port << "\n";
-	std::cout << " Threads   : " << num_threads << "\n";
-	std::cout << "=====================================================\n";
+	ReportFormatter::print_header(target_ip, start_port, end_port, num_threads);
 
 	auto start_time = std::chrono::high_resolution_clock::now();
 
@@ -60,6 +58,10 @@ int main(int argc, char* argv[]){
 
 	auto end_time = std::chrono::high_resolution_clock::now();
 	std::chrono::duration<double> elapsed = end_time - start_time;
+
+	for(const auto& res : open_ports){
+		ReportFormatter::print_result(res);
+	}
 
 	ReportFormatter::print_summary(open_ports, elapsed.count());
 
